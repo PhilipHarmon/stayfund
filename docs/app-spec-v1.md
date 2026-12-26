@@ -204,6 +204,8 @@ needScore       = max(0, remainingCost - fundsRaised)
 
 **animals** — `_id`, `ownerId` (user _id; seeded animals belong to a single `seed-rescuer` demo user), `source` (`seeded` | `user`), `petfinderPetId` (string, nullable; set for seeds), `status` (`listed` | `adopted`), `name` (nullable), the 20 raw fields from §4a stored under their dataset names (`Type, Breed1, Breed2, Gender, Color1, Color2, Color3, MaturitySize, FurLength, Vaccinated, Dewormed, Sterilized, Health, State, Age, Quantity, Fee, VideoAmt, PhotoAmt, Description`), `derived` subdocument (`hasName, isMixedBreed, colorCount, breed1Freq, descUniqueRatio, descHasContact`), `prediction` subdocument (`modelVersion: "stayfund-v2-frozen"`, `rawDays, calDays, rawPlong, calPlong`, `reasons: [{feature, contributionDays, text}]`, `predictedAt`), `pricing` subdocument (`dailyCost, costBasisDays, remainingCost, fundsRaised, needScore`, `pricedAt`), `adoptedAt` (nullable), `createdAt`, `updatedAt`. Indexes: `{status: 1, "pricing.needScore": -1}` for the ranking query.
 
+> **Amended 2026-12-26 (Phase 1 dual red-team):** `reasons` is the Phase 0 object `{ up, favor, softened }`, not a flat array; and the field-level contract in `docs/phase-1-build-sheet.md` Appendix A supersedes this paragraph where names or shapes differ. See the Errata section at the end of this document.
+
 **sponsorships** — `_id`, `donorId`, `animalId` (current animal), `originalAnimalId`, `monthlyAmount`, `pledgeTotal` (current, recomputed on roll-over), `status` (`active` | `completed` | `cancelled`), `rolloverCount`, `history: [{event: "created" | "rolled_over", fromAnimalId (nullable), toAnimalId, pledgeTotal, at}]`, `createdAt`, `updatedAt`.
 
 **adoptionEvents** — `_id`, `animalId`, `triggeredBy` (user _id), `at`, `rollovers: [{sponsorshipId, fromAnimalId, toAnimalId}]` (empty if the animal had no sponsorships).
@@ -252,6 +254,8 @@ Predictions are deterministic per raw-input vector. The API stores the predictio
 
 - **Source:** `data/train.csv` (PetFinder.my historical listings, distributed via Kaggle). **Use statement, shown in-app (footer + Method page) and in the writeup:** these are Kaggle competition datasets used non-commercially, in a demo context, under the competition's data rules. Seeded listings are historical listings presented as current demo listings; their historical outcomes are **never displayed** (showing them would misrepresent what the model knows).
 - **Slice:** 60 listings, selected by `scripts/make_seed.py` with fixed seed 42: stratified across AdoptionSpeed classes with class 4 oversampled to ~40% (the product is about long waits; the ranking must show them), remainder spread across classes 1–3 with a few class 0; both species represented (≥ 40% each); prefer rows with a name, a non-empty description, and PhotoAmt ≥ 1; spread across at least 8 states. Selection criteria are code, not hand-picking — no cherry-picked animals.
+
+> **Amended 2026-12-26:** selection is the deterministic state round-robin procedure in `docs/phase-1-build-sheet.md` Step 5.4 (not seed-42 sampling), and listing descriptions are scrubbed of contact information before prediction. See the Errata section at the end of this document.
 - **Generation:** `make_seed.py` imports the prediction module from `predict/` (single source of truth, §5.1), computes features + prediction + pricing inputs for each selected row, and emits `scripts/seed.json`. `scripts/seed.js` loads it into Mongo (idempotent: wipe-and-reseed the seeded slice only, identified by `source: seeded`; user-added animals are preserved unless a full admin reseed is invoked).
 - **Coexistence:** judge-added animals are ordinary `source: user` animals. They are predicted through the same pipeline, priced by the same formula, and ranked in the same list. There is no separate "demo" ranking.
 
@@ -355,3 +359,16 @@ Keep-warm wiring for all three services; rate limits; admin reseed endpoint; a s
 4. **Daily-cost constants.** **Use the spec amounts** — §6.1's $2.50/day (dog) and $1.90/day (cat) with size multipliers, labeled as illustrative assumptions everywhere they appear. The writeup defends them as food-and-consumables only, excluding staff and veterinary overhead.
 
 *All four answers are now baked into the sections they touch. The spec is approved; the Phase 0 build sheet is the next artifact.*
+
+---
+
+## Errata (applied 2026-12-26, from the Phase 1 dual red-team)
+
+These amendments were produced by the cold dual red-team of the Phase 1 build sheet (ChatGPT + Claude, reconciled by Fred) and ruled on by Philip. Where this section and the body of the spec disagree, this section governs until the body is revised.
+
+- **E1 (§7):** `prediction.reasons` is the Phase 0 object `{ up, favor, softened }`, not a flat array.
+- **E2 (§9):** the selection method is the deterministic state round-robin procedure of the Phase 1 build sheet, Step 5.4, replacing seed-42 RNG sampling. Eligibility, class quotas (4→24, 3→12, 2→12, 1→8, 0→4), the ≥ 8-state spread, the ≥ 40%-per-species floor, and the no-hand-picking rule are unchanged.
+- **E3 (§9):** listing descriptions are scrubbed of contact information (phone numbers, emails, URLs, social handles) before prediction; predictions are computed on the scrubbed text, so stored predictions match the text stored beside them.
+- **E4 (§10):** browse includes only animals with `listed == true`, `prediction != null`, and `pricing != null`.
+- **E5 (§7):** API responses never contain `rawDays`/`rawPlong`; for long-wait animals, API responses carry `calDays` as `null`. Stored values are unaffected.
+- **E6 (§7):** the field-level contract in the Phase 1 build sheet's Appendix A supersedes §7's inventory paragraph where names or shapes differ (`ownerId` → `rescuerId`; `status` → `listed` + `adoptedAt`; `petfinderPetId` → `petId`; 21 raw fields including `Name`; `pricing` without `costBasisDays`).
