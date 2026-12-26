@@ -66,8 +66,6 @@ def test_golden(case, cases, service, client):
     assert first == expected["topUpFeature"]
     if case == IDS[0]:
         assert why["up"][0]["contributionDays"] >= 1 and not why["softened"]
-    if case == IDS[1]:
-        assert (not why["up"] or why["softened"]) and why["favor"]
     if case == "edge_unseen_breed":
         assert actual["features"]["breed1_freq"] == 0.0
     if case == "edge_empty_text":

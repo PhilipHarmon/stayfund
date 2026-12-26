@@ -7,7 +7,7 @@ It is an entry in **AI Fur Good**, the PetFinder.my × Kaggle hackathon (submiss
 ## Status
 
 - **Model: frozen (v2).** LightGBM regressor + classifier, 25 features, isotonic calibration; held-out MAE 29.2 days vs. a 32.7-day baseline, and 58.8% precision in the highest-risk quintile. Pricing uses calibrated outputs only. Artifacts live in `models/`; the freeze record is `models/frozen_config.json`.
-- **App: in build.** Phase 0 is the prediction service plus golden fixtures (see `docs/phase-0-build-sheet.md`). The full product spec is `docs/app-spec-v1.md`.
+- **App: in build.** Phase 0 (prediction service + golden fixtures) complete and accepted 2026-12-25. Phase 1 (API, data model, seed) is next — see `docs/phase-1-build-sheet.md`. The full product spec is `docs/app-spec-v1.md`.
 
 ## Layout
 
