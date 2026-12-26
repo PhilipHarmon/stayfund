@@ -1,6 +1,6 @@
 # StayFund — Phase 1 Build Sheet: API + Data Model + Seed
 
-**Version 1.1 — 2026-12-26.** Supersedes v1.0 (2026-12-26), which was dual red-teamed cold by ChatGPT (40 findings) and Claude (19 findings) under Philip's multi-auditor arrangement; both returned "not buildable as written." Every change in v1.1 traces to the reconciliation at `~/workspace/build-sheets/dual-red-team-reconciliation-phase-1-2026-12-26.md`; the finding map is Appendix C. (v1.0's text is preserved verbatim inside the red-team input pack.)
+**Version 1.2 — 2026-12-26.** Supersedes v1.0 (2026-12-26), which was dual red-teamed cold by ChatGPT (40 findings) and Claude (19 findings) under Philip's multi-auditor arrangement; both returned "not buildable as written." Every change in v1.1 traces to the reconciliation at `~/workspace/build-sheets/dual-red-team-reconciliation-phase-1-2026-12-26.md`; the finding map is Appendix C. (v1.0's text is preserved verbatim inside the red-team input pack.)
 
 **Status:** ready to build once (a) the `codex/phase-0` branch is merged to `main` and (b) this sheet is added to the repo as `docs/phase-1-build-sheet.md`. Both open rulings from the red-team are settled (Philip, 2026-12-26): demo identity is a fresh isolated user per click (Step 7.1), and the description scrub is ON (Step 5.2). No builder starts from this sheet until Fred confirms both gates in writing.
 
@@ -25,9 +25,9 @@ You are building Phase 1 of StayFund on top of a merged, accepted Phase 0. The r
 From the repo root:
 
 1. `git status` clean; you are on `main` (create `codex/phase-1` from it before Step 1).
-2. In `predict/`: create the environment from `predict/requirements.txt` exactly as Phase 0 Step 7 specifies, then run the Phase 0 test suite (`python -m pytest tests/ -q`).
+2. Create the environment from `predict/requirements.txt` exactly as Phase 0 Step 7 specifies, then run the Phase 0 suite **from the repo root**: `.venv/bin/python -m pytest predict/tests/ -q`. (The tests import the `predict` package; running from inside `predict/` fails on the import path. The repo-root form is the working one — verified by the first Phase 1 attempt, 2026-12-26.)
 3. **Do not run the Phase 0 fixture generator.** Phase 0 Step 6 is explicit: any regeneration of the golden files after acceptance is a new acceptance event, not a refresh, and the generator rewrites files under `predict/` that this phase treats as read-only. The committed fixtures are the evidence; you test them as they stand.
-4. Expected: the full suite green. One known exception: if the kitten case still carries the struck Checkpoint-3c reason-shape assertion (Phase 0 grading erratum, 2026-12-25), that single assertion fails while every golden assertion passes. Report it verbatim and proceed — it is Fred's to fix at the repo level, never yours to edit.
+4. Expected: the full suite green. (The struck Checkpoint-3c assertion was removed by the Phase 0 acceptance follow-ups before landing, so no exception is expected; any failure is a real stop.)
 5. Confirm `models/` is byte-identical to `main` (`git diff --stat main -- models/` is empty) and that you have not modified anything under `predict/` or `models/`.
 
 **Checkpoint 0:** suite result reported (pass count, any failure quoted), base clean, branch created.
@@ -119,20 +119,19 @@ Non-obvious points, called out so they are not rediscovered mid-build:
 
 ```js
 const DAILY_COST = { Dog: 2.50, Cat: 1.90 };            // keyed by species NAME
-const SIZE_MULT  = { 1: 0.85, 2: 1.00, 3: 1.25, 4: 1.50 }; // keyed by §7 MaturitySize code
+const SIZE_MULT  = { 0: 1.00, 1: 0.85, 2: 1.00, 3: 1.25, 4: 1.50 }; // keyed by §6.2 MaturitySize code; 0 = "Not sure" at 1.00 per spec §6.2
 const LONG_WAIT_P = 0.5;
 const TYPE_NAME  = { 1: 'Dog', 2: 'Cat' };              // §7 Type code → §6.1 species name; the ONLY place this mapping exists
-const TIERS = [10, 25, 50, 100, 200];
+const TIERS = [5, 10, 15, 25, 50];  // spec §6.3, plus custom (>= $1) at pledge time (Phase 4)
 ```
 
 **Functions:**
 
-- `dailyCostFor(typeCode, sizeCode)` → `DAILY_COST[TYPE_NAME[typeCode]] * SIZE_MULT[sizeCode]`. An unknown `typeCode` (not 1 or 2), an unknown `sizeCode` (not 1–4 — **code 0 is invalid input, not a default**), or a non-numeric value **throws `RangeError`**. Silent defaults are how wrong prices ship.
-- `computePricing({ typeCode, sizeCode, calDays, calPlong, fundsRaised })` → `{ dailyCost, remainingCost, fundsRaised, needScore, longWait }` where `remainingCost = dailyCost * calDays`, `needScore = max(0, remainingCost - fundsRaised)`, `longWait = calPlong >= LONG_WAIT_P`. `fundsRaised` defaults to 0 when absent. `calDays`/`calPlong` must be finite numbers ≥ 0; anything else throws `RangeError`. **No rounding anywhere** — values are stored and ranked at full precision; presentation rounding is Phase 2's concern and does not exist in this phase.
-- `tierFor(needScore)` → the §6.3 tier by need score: `< 25 → 10`; `25–99.99… → 25`; `100–249.99… → 50`; `250–499.99… → 100`; `≥ 500 → 200`. (Boundaries are inclusive at the bottom: exactly 25 → 25; exactly 100 → 50; exactly 500 → 200.)
-- `suggestedTier(remainingCost)` → the smallest tier ≥ 25% of `remainingCost`; if no tier reaches 25% (remainingCost > 800), returns 200. Pure read-only calculation (§4c/§6.3) — it creates nothing and mutates nothing; sponsorship writes are Phase 4.
+- `dailyCostFor(typeCode, sizeCode, quantity = 1)` → `DAILY_COST[TYPE_NAME[typeCode]] * SIZE_MULT[sizeCode] * quantity` (spec §6.2 formula, Quantity included). An unknown `typeCode` (not 1 or 2), an unknown `sizeCode` (not 0–4), a `quantity` that is not an integer ≥ 1, or a non-numeric value **throws `RangeError`**. Silent defaults are how wrong prices ship.
+- `computePricing({ typeCode, sizeCode, quantity, calDays, calPlong, fundsRaised })` → `{ dailyCost, remainingCost, fundsRaised, needScore, longWait, costBasisDays }` where `remainingCost = dailyCost * calDays`, `needScore = max(0, remainingCost - fundsRaised)`, `longWait = calPlong >= LONG_WAIT_P`, and `costBasisDays = calDays` (the stored basis the §6.3 months formula reads; spec §7's field, restored in v1.2). `quantity` defaults to 1 and `fundsRaised` to 0 when absent. `calDays`/`calPlong` must be finite numbers ≥ 0; anything else throws `RangeError`. **No rounding anywhere** — values are stored and ranked at full precision; presentation rounding is Phase 2's concern and does not exist in this phase.
+- `suggestedTier(remainingCost, costBasisDays)` → spec §6.3 exactly: `months = max(1, ceil(costBasisDays / 30))`; `suggestedMonthly = remainingCost / months`; the suggested tier is the smallest of `TIERS` ≥ `suggestedMonthly`, or `50` if none is. Pure read-only calculation — it creates nothing and mutates nothing; sponsorship writes are Phase 4.
 
-**Parity rule:** `LONG_WAIT_P` also lives in the Phase 0 Python pipeline, which owns the display bucket. The two must never diverge: the seed tests (T-S5) assert that for every seeded animal, `computePricing(...).longWait` equals `(prediction.display.bucket === '100+ days')` from the pipeline's own output. If they ever disagree, the pipeline's bucket is right and this library has a bug — stop and report.
+**Parity rule:** `LONG_WAIT_P` also lives in the Phase 0 Python pipeline, which owns the display bucket. The two must never diverge: the seed tests (T-S5) assert that for every seeded animal, `computePricing(...).longWait` equals the pipeline's own `prediction.display.longWait`. If they ever disagree, the pipeline is right and this library has a bug — stop and report.
 
 **Checkpoint 4:** pricing tests T-P1…T-P9 (Step 7) green.
 
@@ -176,7 +175,7 @@ The generator itself asserts, and aborts with a named message if any fails:
 
 ### 5.6 Prediction import
 
-For each selected row: build the raw-field object (the 21 dataset-named fields), call the Phase 0 pipeline's `predict_one` (imported from `predict/`, never re-implemented), and store the result via the Appendix B transformation. `modelVersion` comes from the pipeline's own response. The generator never computes a feature, a calibration, or a reason itself.
+For each selected row: build the raw-field object (the 21 dataset-named fields), call the Phase 0 pipeline's `predict` (imported from `predict/pipeline.py`, never re-implemented), and store the result via the Appendix B transformation. `modelVersion` comes from the pipeline's own response. The generator never computes a feature, a calibration, or a reason itself.
 
 ### 5.7 Output
 
@@ -191,7 +190,7 @@ For each selected row: build the raw-field object (the 21 dataset-named fields),
 Run as `node scripts/seed.js` from `api/` (so `mongoose` resolves from `api/node_modules`). Reads `MONGODB_URI` from the environment. Behavior, in order:
 
 1. **Upsert the seed rescuer** by email: `{ email: 'seed-rescuer@stayfund.demo', name: 'StayFund Seed (system)', role: 'rescuer', passwordHash: null }`. This user owns the 60 seeded animals. It is a system record — it is **never** issued as a demo session (Step 7), and its email is the upsert key.
-2. **Validate everything before deleting anything.** Load `../scripts/seed.json`; verify: exactly 60 records; 60 distinct `petId`s; every record within the Appendix B allowlist; every record's `pricing` parity — recompute `needScore`/`remainingCost`/`longWait` from the record's stored `prediction` values via `lib/pricing.js` and require agreement within 1e-9. **Any failure aborts the load with the database untouched.**
+2. **Validate everything before deleting anything.** Load `../scripts/seed.json`; verify: exactly 60 records; 60 distinct `petId`s; every record within the Appendix B allowlist; every record's `pricing` parity — recompute `needScore`/`remainingCost`/`longWait` from the record's stored `prediction` values and its raw `Quantity` via `lib/pricing.js` and require agreement within 1e-9. **Any failure aborts the load with the database untouched.**
 3. **Replace the seeded slice:** delete `Animal` documents with `seed: true`, then insert the 60 with `rescuerId` = the seed rescuer, `listed: true`, `adoptedAt: null`, `seed: true`, and `createdAt` = `2026-01-01T00:00:00.000Z + seedOrder seconds` (the deterministic stagger that makes the ranking's third key meaningful). `predictedAt`/`pricedAt` are the real load time. Nothing else is touched: user-added animals, demo users, and all other collections survive a reseed byte-for-byte.
 4. Seeded `ObjectId`s are **not** stable across reseeds (recorded ruling, Phase 1): nothing in Phase 1 references them. This ruling is revisited before Phase 4 creates sponsorship references.
 5. **Idempotent:** running it twice in a row leaves counts, ordered `petId` lists, and pricing identical (test T-L3). Overlapping concurrent runs are prevented by the validate-then-delete order plus the partial unique index: a second run colliding on `petId` fails loudly rather than duplicating.
@@ -212,7 +211,7 @@ Run as `node scripts/seed.js` from `api/` (so `mongoose` resolves from `api/node
 
 **Serializers** (`lib/serialize.js`) — the only projections that exist:
 
-- `toSummary`: `{ id, petId, name, type, breed, gender, ageMonths, size, photoUrl, prediction: { display, longWait }, pricing: { dailyCost, remainingCost, fundsRaised, needScore }, rescuerId, createdAt }`. `longWait` is `pricing`-consistent (parity-ruled in Step 4). **When `longWait` is true, the summary carries no precise day count anywhere** — `display` is the pipeline's bucket object (whose `days` is null for the 100+ bucket) and no other day-valued field is present.
+- `toSummary`: `{ id, petId, name, type, breed, gender, ageMonths, size, photoUrl, prediction: { display, longWait }, pricing: { dailyCost, remainingCost, fundsRaised, needScore }, rescuerId, createdAt }`. `longWait` is `pricing`-consistent (parity-ruled in Step 4). **When `longWait` is true, the summary carries no day-valued prediction field** — `display.days` is null (the pipeline's own long-wait shape) and `calDays` is absent from summaries entirely. The `pricing` figures (dailyCost, remainingCost, needScore) are sponsorship amounts, present by design per spec §6/§7; the no-precise-days rule governs prediction displays, not the money math (v1.2 ruling, Appendix D).
 - `toDetail`: the full Appendix A animal record **minus** `prediction.rawDays` and `prediction.rawPlong` (audit-only, never API output), **plus** `prediction.display` as stored, with the same long-wait rule: when `longWait` is true, `prediction.calDays` is present as `null`, not as a number. §5.2's display content (photo, name, breed, age, size, shelter state, display bucket, reasons, pricing) all comes from this projection in Phase 2 — Phase 1's job is that the projection exists and is safe.
 
 **Error envelope** — every error response from every route: `{ "error": { "code": <string>, "message": <string> } }` with a sane status (400 validation, 404 not-found, 500 `{ code: 'internal' }` with no stack or internals in the body).
@@ -230,8 +229,10 @@ Run as `node scripts/seed.js` from `api/` (so `mongoose` resolves from `api/node
 - **T-P5** Case 5 (out-of-domain robustness input — a calDays of 130 exceeds the pipeline's calibrated range; the library must still price it): Cat, size 3, calDays 130, calPlong 0.31, funds 0 → dailyCost 2.375, remainingCost 308.75, needScore 308.75, longWait false.
 - **T-P6** Just below the boundary: calPlong 0.4999 → longWait false.
 - **T-P7** Partial funding: Dog, size 2, calDays 61.3, calPlong 0.42, funds 100 → remainingCost 153.25, needScore 53.25.
-- **T-P8** Invalid inputs throw `RangeError`: size code 0; type code 3; negative calDays; `calPlong` NaN.
-- **T-P9** Tiers: `tierFor(24.99)=10`, `tierFor(25)=25`, `tierFor(99.99)=25`, `tierFor(100)=50`, `tierFor(249.99)=50`, `tierFor(250)=100`, `tierFor(499.99)=100`, `tierFor(500)=200`; `suggestedTier(229.875)=100` (25% = 57.47 → smallest tier ≥ is 100), `suggestedTier(153.25)=50`, `suggestedTier(40)=10`, `suggestedTier(1000)=200`.
+- **T-P8** Invalid inputs throw `RangeError`: size code 5; type code 3; quantity 0; negative calDays; `calPlong` NaN.
+- **T-P10** Size 0 ("Not sure") prices at multiplier 1.00: Dog, size 0, calDays 61.3, calPlong 0.42, funds 0 → dailyCost 2.50, remainingCost 153.25.
+- **T-P11** Quantity multiplies the daily cost (spec §6.2): Dog, size 2, quantity 3, calDays 61.3, calPlong 0.42, funds 0 → dailyCost 7.50, remainingCost 459.75, needScore 459.75.
+- **T-P9** Suggested tier (spec §6.3 months formula): `suggestedTier(229.875, 61.3)=50` (months 3 → 76.63/mo → no tier reaches it → 50), `suggestedTier(153.25, 61.3)=50` (51.08/mo → 50), `suggestedTier(40, 20)=50` (months 1 → 40/mo → 50), `suggestedTier(40, 100)=10` (months 4 → 10/mo → 10), `suggestedTier(30, 90)=10` (months 3 → 10/mo → 10), `suggestedTier(142.766, 88.4)=50` (months 3 → 47.59/mo → 50).
 
 **Seed file (`seed.test.js`) — runs when `scripts/seed.json` exists; skips with a named reason when it does not (PROVISIONAL path):**
 
@@ -239,11 +240,11 @@ Run as `node scripts/seed.js` from `api/` (so `mongoose` resolves from `api/node
 - **T-S2** Recursive key allowlist per Appendix B on every record (no outcome field under any name; keys checked, not text).
 - **T-S3** Every record: `name` non-empty (the silent-drop tripwire), `prediction.reasons.up` and `.favor` are arrays, `prediction.calPlong` ∈ [0, 1], `prediction.calDays` > 0, `pricing.needScore` ≥ 0.
 - **T-S4** Non-vacuous mix: at least one record with `longWait` true AND at least one with it false.
-- **T-S5** Parity: for every record, `pricing.longWait` (recomputed via `lib/pricing.js`) equals `(prediction.display.bucket === '100+ days')`.
+- **T-S5** Parity: for every record, `pricing.longWait` (recomputed via `lib/pricing.js`) equals `prediction.display.longWait`.
 
-**Provenance (`predict/tests/test_seed_provenance.py`) — reviewer-run, needs train.csv:**
+**Provenance (`tools/test_seed_provenance.py`) — reviewer-run, needs train.csv. (Lives outside `predict/`: this phase never writes under `predict/`.)**
 
-- **T-V1** For each of the 60 `petId`s in `seed.json`: rebuild the raw-field object from the source row (applying the §5.2 scrub state recorded in the generator's output), run the frozen pipeline, and compare the stored `prediction` (features, calDays ±0.1, calPlong ±0.005, display bucket, reasons' features) and the stored `pricing` inputs against the fresh outputs. Any mismatch fails with the `petId` named. This is the test that proves the seed's predictions came from the frozen pipeline and from nothing else.
+- **T-V1** For each of the 60 `petId`s in `seed.json`: rebuild the raw-field object from the source row (applying the §5.2 scrub state recorded in the generator's output), run the frozen pipeline, and compare the stored `prediction` (features, calDays ±0.1, calPlong ±0.005, display.longWait and display.label, reasons' features) and the stored `pricing` inputs against the fresh outputs. Any mismatch fails with the `petId` named. This is the test that proves the seed's predictions came from the frozen pipeline and from nothing else.
 
 **Loader (`loader.test.js`) — in-memory Mongo:**
 
@@ -303,7 +304,7 @@ Fred applies these to `docs/app-spec-v1.md` when this sheet lands in the repo. U
 
 - **E1 (§7):** `prediction.reasons` is the Phase 0 object `{ up, favor, softened }`, not a flat array. §7's field list is amended to say so.
 - **E2 (§9):** the selection method is the deterministic state round-robin procedure of Step 5.4, replacing seed-42 RNG sampling, on the evidence recorded there. §9's other requirements (eligibility, quotas, constraints, no hand-picking) are unchanged.
-- **E6 (§7):** the field-level contract in Appendix A supersedes §7's inventory paragraph where names or shapes differ (`ownerId` → `rescuerId`; `status` → `listed` + `adoptedAt`; `petfinderPetId` → `petId`; 21 raw fields including `Name`; `pricing` without `costBasisDays` — the basis is `calDays`, with the long-wait display rule carried by `display`, not by a second day count). §7's prose is rewritten to match at the next spec revision; until then Appendix A governs.
+- **E6 (§7):** the field-level contract in Appendix A supersedes §7's inventory paragraph where names or shapes differ (`ownerId` → `rescuerId`; `status` → `listed` + `adoptedAt`; `petfinderPetId` → `petId`; 21 raw fields including `Name`; `pricing` without `costBasisDays` — the basis is `calDays`, with the long-wait display rule carried by `display`, not by a second day count) **[v1.2: `costBasisDays` is restored as a stored field, defined as `calDays`, because §6.3's months formula reads it by name — see Appendix D]**. §7's prose is rewritten to match at the next spec revision; until then Appendix A governs.
 - **E3 (§9):** the Step 5.2 description scrub (ruled ON by Philip, 2026-12-26).
 - **E4 (§10):** browse includes only animals with `listed == true`, `prediction != null`, and `pricing != null`.
 - **E5 (§7):** API responses never contain `rawDays`/`rawPlong`; for long-wait animals, API responses carry `calDays` as `null`. Stored values are unaffected.
@@ -344,8 +345,8 @@ Fred applies these to `docs/app-spec-v1.md` when this sheet lands in the repo. U
 | prediction.derived | `{ hasName, isMixedBreed, colorCount, breed1Freq, descUniqueRatio, descHasContact }` | — | camelCase mapping of the pipeline's derived features (Appendix B) |
 | prediction.rawDays / rawPlong | Number | — | stored, audit-only, never in API output |
 | prediction.calDays / calPlong | Number | — | — |
-| prediction.display | `{ bucket, days, label }` | — | the pipeline's object, unchanged |
-| prediction.reasons | `{ up: [reason], favor: [reason], softened: Boolean }` | — | reason = `{ feature, label, contribution, text }`, unchanged |
+| prediction.display | `{ longWait, label, days }` | — | the pipeline's object, unchanged (`days` is null when `longWait`) |
+| prediction.reasons | `{ up: [reason], favor: [reason], softened: Boolean }` | — | reason = `{ feature, contributionDays, text }`, exactly as the built pipeline returns it |
 | prediction.modelVersion | String | — | from the pipeline response |
 | prediction.predictedAt | Date | — | when the estimate was computed |
 | pricing | subdocument or `null` | no | `null` while prediction is pending |
@@ -358,13 +359,13 @@ Fred applies these to `docs/app-spec-v1.md` when this sheet lands in the repo. U
 
 ## Appendix B — Seed transformation (governs Step 5.6)
 
-Phase 0's `predict_one` returns `{ features, derived, prediction: { rawDays, rawPlong, calDays, calPlong, display, modelVersion }, reasons }` (§4.2 of the Phase 0 sheet). The seed record stores:
+Phase 0's built pipeline — `predict(raw)` in `predict/pipeline.py` — returns one flat object: `{ modelVersion, features, rawDays, rawPlong, calDays, calPlong, display: { longWait, label, days }, reasons: { up: [reason], favor: [reason], softened } }`, where `features` holds all 25 feature values under their pipeline names (the six derived features included, snake_case) and each reason is `{ feature, contributionDays, text }`. (This is the interface as BUILT and accepted in Phase 0; it differs from §4.2 of the Phase 0 sheet, which described a nested shape that was never implemented. The built code governs — v1.2 ruling, Appendix D.) The seed record stores:
 
 - The **21 raw fields under their dataset names** (`Type, Breed1, Breed2, Name, Age, Gender, Size…` — the dataset's own columns, exactly as the pipeline received them, post-scrub for `Description`).
 - `petId` (from `PetID`), `seedOrder`.
 - `prediction`: `{ features, derived: { hasName ← has_name, isMixedBreed ← is_mixed_breed, colorCount ← color_count, breed1Freq ← breed1_freq, descUniqueRatio ← desc_unique_ratio, descHasContact ← desc_has_contact }, rawDays, rawPlong, calDays, calPlong, display, reasons, modelVersion, predictedAt }` — values copied, never recomputed; the only renames are the six derived keys.
-- `pricing`: `{ dailyCost, remainingCost, fundsRaised: 0, needScore, longWait, pricedAt }` computed from the stored `calDays`/`calPlong` via the Step 4 formulas.
-- The Appendix A display fields (`name`, `breed`, `color`, `ageMonths`, `size`, `furLength`, `fee`, `vaccinated`, `dewormed`, `sterilized`, `health`, `quantity`, `state`, `description`, `type`) composed per Appendix A's rules.
+- `pricing`: `{ dailyCost, remainingCost, fundsRaised: 0, needScore, longWait, costBasisDays, pricedAt }` computed from the stored `calDays`/`calPlong` and the row's `Quantity` via the Step 4 formulas.
+- The Appendix A display fields (`name`, `breed`, `color`, `ageMonths`, `size`, `gender`, `furLength`, `fee`, `vaccinated`, `dewormed`, `sterilized`, `health`, `quantity`, `state`, `description`, `type`) composed per Appendix A's rules.
 
 **Allowlist (T-S2):** a seed record's keys are exactly: the 21 raw names, `petId`, `seedOrder`, `prediction`, `pricing`, and the Appendix A display fields listed above. Anything else fails the test.
 
@@ -387,3 +388,19 @@ For the auditors' and Philip's verification. C = Claude's report, G = ChatGPT's 
 - ChatGPT-only accepts: completion states (Step 8) (G-7); loader validate-before-delete + T-L5 (G-15); seeded-ID ruling (Step 6.4) (G-16); CSV missing-value contract (§5.1) (G-17); tier calculation into Phase 1 (Step 4) (G-27); JWT claims/expiry/fail-fast (Steps 1, 7.1) (G-24); field-level contract (Appendix A) (G-23); threshold parity (Step 4, T-S5) (G-20); controlled-record browse tests T-A8 (G-30, G-34); idempotency strengthened T-L3 (G-33); empty-reasons stop-and-report (§5.5) (G-37); allowlist over grep (T-S2) (G-38); numbered tests + widened failure protocol (G-40).
 - Claude-only accepts: Step 8's "long-wait at the top" overclaim deleted — the formula ranks by need, and the sheet now says only what the formula does (C-M13); cost-key mapping made explicit (`TYPE_NAME`) (C-M15); synthetic controlled records for API tests (C-M18, folded into T-A8).
 - Partial rebuttals recorded in the reconciliation (G-29, G-32, G-35; C-B6's upsert-key point) — the sheet adopts their substance where it survived verification.
+
+---
+
+## Appendix D — v1.2 changes (2026-12-26, from the first Phase 1 attempt's stop report)
+
+Codex stopped at Step 0, correctly, and reported two classes of problems. Fred verified every claim against the built Phase 0 code and the approved spec before ruling. Rulings:
+
+1. **Missing artifacts (builder's environment, Fred's grading blind spot):** `predict/categories.json`, `predict/labels.json`, and `predict/tests/fixtures.json` existed in the Phase 0 working tree but were never committed — the accepted commit did not contain them, and Fred's grading ran in that same tree, so the gap was invisible until a clean checkout. The three files were committed to `main` as they stand (verified: the fixtures' seven descriptions contain no contact details). They are **not** regenerated; regeneration remains a new acceptance event.
+2. **Interface (sheet vs built code): the built code governs.** This sheet's v1.1 transcribed the interface from §4.2 of the Phase 0 *sheet* — a nested `predict_one` shape that the Phase 0 build never implemented. The built, accepted pipeline is flat `predict(raw)` with `display: { longWait, label, days }` and reasons `{ feature, contributionDays, text }`. §5.5, Appendix A, Appendix B, T-S5, and T-V1 are amended to the built shapes. The Phase 0 sheet's §4.2 is a historical description, not a contract.
+3. **Quantity (spec vs sheet): the spec governs.** Spec §6.2's daily-cost formula multiplies by `Quantity`; v1.1 silently dropped it. Restored in Step 4, with T-P11.
+4. **Tiers (spec vs sheet): the spec governs.** Spec §6.3 offers $5/$10/$15/$25/$50 with a months-based suggestion; v1.1 invented $10–$200 tiers with a 25% rule. Restored: `TIERS = [5, 10, 15, 25, 50]`, `suggestedTier` implements §6.3's formula, `costBasisDays` (= `calDays`) is stored again, T-P9 rewritten. The invented `tierFor` is deleted.
+5. **Size 0 (spec vs sheet): the spec governs.** Spec §6.2 prices MaturitySize 0 ("Not sure") at 1.00 and the Phase 3 form offers it; v1.1 threw. `SIZE_MULT[0] = 1.00`; T-P8/T-P10 amended.
+6. **T-V1 location:** the provenance test moves from `predict/tests/` to `tools/` — this phase never writes under `predict/`.
+7. **Long-wait wording:** the guarantee is narrowed to what the spec actually designs — no day-valued *prediction* field for long-wait animals (`display.days` null, `calDays` absent from summaries). Pricing figures are sponsorship amounts shown by design; their ratio is not a displayed day count. (Codex's arithmetic observation is correct and is recorded here rather than papered over.)
+8. **Appendix B display fields** gain `gender` (Appendix A and `toSummary` already carried it).
+9. **Step 0** now specifies the repo-root pytest invocation (the `predict/`-internal form fails on imports) and drops the moot 3c exception (removed before landing).
