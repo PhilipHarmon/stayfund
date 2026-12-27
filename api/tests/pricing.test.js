@@ -85,6 +85,12 @@ test('T-P11 quantity multiplies the daily cost', () => {
   expectPricing({ quantity: 3 }, { dailyCost: 7.50, remainingCost: 459.75, needScore: 459.75 });
 });
 
+test('T-P12 a long-wait animal is priced on the 100-day basis, not its calDays', () => {
+  expectPricing({ calPlong: 0.55 }, {
+    longWait: true, costBasisDays: 100, remainingCost: 250, needScore: 250,
+  });
+});
+
 test('defaults: quantity 1, fundsRaised 0, costBasisDays = calDays', () => {
   const { fundsRaised, ...input } = base;
   expect(computePricing(input)).toEqual({

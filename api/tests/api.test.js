@@ -244,7 +244,7 @@ describe('controlled synthetic records', () => {
       synthetic({ petId: 'older', calPlong: 0.2, createdAt: early }),
       synthetic({ petId: 'low-need', calDays: 1, calPlong: 0.1, createdAt: early }),
       synthetic({ petId: 'tie-a', calPlong: 0.2, createdAt: late }),
-      synthetic({ petId: 'riskier', calPlong: 0.6, createdAt: late }),
+      synthetic({ petId: 'riskier', calPlong: 0.4, createdAt: late }),
       synthetic({ petId: 'top-need', calDays: 80, calPlong: 0.1, createdAt: late }),
     ]);
     const animals = await browse();

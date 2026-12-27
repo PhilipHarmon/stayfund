@@ -33,7 +33,7 @@ function toDetail({ _id, __v, rescuerId, prediction, pricing, ...rest }) {
     detail.prediction = safe;
     if (safe.display?.longWait || pricing?.longWait) {
       safe.calDays = null;
-      // costBasisDays is the same number under another name, so it follows the same rule.
+      // Long-wait responses carry no day count at all, so the pricing basis is hidden too.
       if (detail.pricing) detail.pricing.costBasisDays = null;
     }
   }

@@ -39,7 +39,8 @@ def test_v1_provenance():
             assert ([reason["feature"] for reason in stored["reasons"][side]]
                     == [reason["feature"] for reason in fresh["reasons"][side]]), f"{pet}: {side}"
         price = record["pricing"]
-        assert price["costBasisDays"] == pytest.approx(fresh["calDays"], abs=0.1), f"{pet}: basis"
+        basis = 100 if fresh["display"]["longWait"] else fresh["calDays"]
+        assert price["costBasisDays"] == pytest.approx(basis, abs=0.1), f"{pet}: basis"
         assert price["longWait"] == fresh["display"]["longWait"], f"{pet}: pricing.longWait"
         assert price["fundsRaised"] == 0, f"{pet}: fundsRaised"
 

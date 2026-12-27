@@ -7,6 +7,7 @@
 const DAILY_COST = { Dog: 2.50, Cat: 1.90 };
 const SIZE_MULT = { 0: 1.00, 1: 0.85, 2: 1.00, 3: 1.25, 4: 1.50 }; // 0 = "Not sure"
 const LONG_WAIT_P = 0.5;
+const LONG_WAIT_BASIS_DAYS = 100;
 const TYPE_NAME = { 1: 'Dog', 2: 'Cat' };
 const TIERS = [5, 10, 15, 25, 50];
 
@@ -36,14 +37,17 @@ function computePricing({ typeCode, sizeCode, quantity = 1, calDays, calPlong, f
   requireAmount('calPlong', calPlong);
   requireAmount('fundsRaised', fundsRaised);
   const dailyCost = dailyCostFor(typeCode, sizeCode, quantity);
-  const remainingCost = dailyCost * calDays;
+  const longWait = calPlong >= LONG_WAIT_P;
+  // Spec §6.2: a long-wait animal is priced on a flat basis, never on its calibrated days.
+  const costBasisDays = longWait ? LONG_WAIT_BASIS_DAYS : calDays;
+  const remainingCost = dailyCost * costBasisDays;
   return {
     dailyCost,
     remainingCost,
     fundsRaised,
     needScore: Math.max(0, remainingCost - fundsRaised),
-    longWait: calPlong >= LONG_WAIT_P,
-    costBasisDays: calDays,
+    longWait,
+    costBasisDays,
   };
 }
 
@@ -56,6 +60,6 @@ function suggestedTier(remainingCost, costBasisDays) {
 }
 
 module.exports = {
-  DAILY_COST, SIZE_MULT, LONG_WAIT_P, TYPE_NAME, TIERS,
+  DAILY_COST, SIZE_MULT, LONG_WAIT_P, LONG_WAIT_BASIS_DAYS, TYPE_NAME, TIERS,
   dailyCostFor, computePricing, suggestedTier,
 };

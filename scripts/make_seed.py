@@ -45,6 +45,7 @@ DISPLAY = {
 DAILY_COST = {1: 2.50, 2: 1.90}
 SIZE_MULT = {0: 1.00, 1: 0.85, 2: 1.00, 3: 1.25, 4: 1.50}
 LONG_WAIT_P = 0.5
+LONG_WAIT_BASIS_DAYS = 100
 
 
 # --- §5.2 contact scrub. Order matters: emails before domains, phones before handles.
@@ -169,11 +170,13 @@ def joined(names, ids):
 
 def pricing(raw, days, probability):
     daily = DAILY_COST[raw["Type"]] * SIZE_MULT[raw["MaturitySize"]] * raw["Quantity"]
-    remaining = daily * days
+    long_wait = probability >= LONG_WAIT_P
+    basis = LONG_WAIT_BASIS_DAYS if long_wait else days
+    remaining = daily * basis
     return {
         "dailyCost": daily, "remainingCost": remaining, "fundsRaised": 0,
-        "needScore": max(0, remaining), "longWait": probability >= LONG_WAIT_P,
-        "costBasisDays": days, "pricedAt": None,
+        "needScore": max(0, remaining), "longWait": long_wait,
+        "costBasisDays": basis, "pricedAt": None,
     }
 
 
