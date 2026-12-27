@@ -1,0 +1,1624 @@
+{
+  "animals": [
+    {
+      "id": "6b3146c91956231b887906c8",
+      "petId": "08fb442fa",
+      "name": "Kittens (different Ages & Colours)",
+      "type": 2,
+      "breed": "Domestic Short Hair",
+      "gender": 2,
+      "ageMonths": 3,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 13.299999999999999,
+        "remainingCost": 1330,
+        "fundsRaised": 0,
+        "needScore": 1330
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:01.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906cc",
+      "petId": "007bc1db4",
+      "name": "Couldry Family",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 12.5,
+        "remainingCost": 1250,
+        "fundsRaised": 0,
+        "needScore": 1250
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:05.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906d4",
+      "petId": "23f45d56f",
+      "name": "No Name",
+      "type": 2,
+      "breed": "Domestic Short Hair",
+      "gender": 3,
+      "ageMonths": 10,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 11.305,
+        "remainingCost": 1130.5,
+        "fundsRaised": 0,
+        "needScore": 1130.5
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:13.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906ca",
+      "petId": "0052dcf47",
+      "name": "4 Female Puppies",
+      "type": 1,
+      "breed": "Mixed Breed / Mixed Breed",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 10,
+        "remainingCost": 1000,
+        "fundsRaised": 0,
+        "needScore": 1000
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:03.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906de",
+      "petId": "339a623c4",
+      "name": "White Schnauzer For Adoption",
+      "type": 1,
+      "breed": "Schnauzer",
+      "gender": 2,
+      "ageMonths": 36,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 7.5,
+        "remainingCost": 750,
+        "fundsRaised": 0,
+        "needScore": 750
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:23.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906cf",
+      "petId": "3163e9acf",
+      "name": "Blacky",
+      "type": 2,
+      "breed": "Domestic Short Hair",
+      "gender": 2,
+      "ageMonths": 12,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 5.699999999999999,
+        "remainingCost": 569.9999999999999,
+        "fundsRaised": 0,
+        "needScore": 569.9999999999999
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:08.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906ce",
+      "petId": "02d9e61ca",
+      "name": "æ£å¦ Ah Pang & ç¸ç¸ Soso",
+      "type": 1,
+      "breed": "Mixed Breed / Mixed Breed",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 5,
+        "remainingCost": 500,
+        "fundsRaised": 0,
+        "needScore": 500
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:07.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906d2",
+      "petId": "5e8872259",
+      "name": "Snow And Susu",
+      "type": 2,
+      "breed": "Domestic Medium Hair / Munchkin",
+      "gender": 3,
+      "ageMonths": 4,
+      "size": 3,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 4.75,
+        "remainingCost": 475,
+        "fundsRaised": 0,
+        "needScore": 475
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:11.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906d1",
+      "petId": "0bd394ec8",
+      "name": "Fervi & Auri",
+      "type": 2,
+      "breed": "Domestic Long Hair / Domestic Medium Hair",
+      "gender": 1,
+      "ageMonths": 2,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 3.23,
+        "remainingCost": 323,
+        "fundsRaised": 0,
+        "needScore": 323
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:10.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906c7",
+      "petId": "04b5f77c0",
+      "name": "Sheiba",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 250,
+        "fundsRaised": 0,
+        "needScore": 250
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906da",
+      "petId": "03edf613f",
+      "name": "Nemo",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 12,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 250,
+        "fundsRaised": 0,
+        "needScore": 250
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:19.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906dd",
+      "petId": "35b51bb28",
+      "name": "Ku Gua",
+      "type": 1,
+      "breed": "Mixed Breed / Labrador Retriever",
+      "gender": 2,
+      "ageMonths": 6,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 250,
+        "fundsRaised": 0,
+        "needScore": 250
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:22.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906dc",
+      "petId": "05fadeacd",
+      "name": "No Name Yet, It's Up To The Owner",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 250,
+        "fundsRaised": 0,
+        "needScore": 250
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:21.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906eb",
+      "petId": "05d8b5a9d",
+      "name": "No Name Yet",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 3,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~50 days",
+          "days": 50
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 5,
+        "remainingCost": 249.7872340425532,
+        "fundsRaised": 0,
+        "needScore": 249.7872340425532
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:36.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906e3",
+      "petId": "012a1a396",
+      "name": "Siblings",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 3,
+      "ageMonths": 2,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~56 days",
+          "days": 56
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 4.25,
+        "remainingCost": 239.77297460701328,
+        "fundsRaised": 0,
+        "needScore": 239.77297460701328
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:28.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906d8",
+      "petId": "0090eb457",
+      "name": "Sage",
+      "type": 1,
+      "breed": "Jack Russell Terrier / Terrier",
+      "gender": 2,
+      "ageMonths": 4,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 2.125,
+        "remainingCost": 212.5,
+        "fundsRaised": 0,
+        "needScore": 212.5
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:17.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906db",
+      "petId": "18f9fe19c",
+      "name": "å°ä¸ç¹XIAO-BU-DIAN",
+      "type": 1,
+      "breed": "Shih Tzu",
+      "gender": 2,
+      "ageMonths": 36,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 2.125,
+        "remainingCost": 212.5,
+        "fundsRaised": 0,
+        "needScore": 212.5
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:20.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906d6",
+      "petId": "0b8e1dd80",
+      "name": "Tikky In Kulim",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 3,
+      "size": 3,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~61 days",
+          "days": 61
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 3.125,
+        "remainingCost": 190.6700721153846,
+        "fundsRaised": 0,
+        "needScore": 190.6700721153846
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:15.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906cb",
+      "petId": "01b26743c",
+      "name": "Cik Oren",
+      "type": 2,
+      "breed": "Domestic Medium Hair / Domestic Medium Hair",
+      "gender": 1,
+      "ageMonths": 12,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 190,
+        "fundsRaised": 0,
+        "needScore": 190
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:04.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906cd",
+      "petId": "1727cfc45",
+      "name": "Bella's Girl 1",
+      "type": 2,
+      "breed": "Calico",
+      "gender": 2,
+      "ageMonths": 3,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 190,
+        "fundsRaised": 0,
+        "needScore": 190
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:06.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906d5",
+      "petId": "0faf7f0ae",
+      "name": "Tom",
+      "type": 2,
+      "breed": "Domestic Short Hair",
+      "gender": 1,
+      "ageMonths": 9,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 190,
+        "fundsRaised": 0,
+        "needScore": 190
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:14.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906c9",
+      "petId": "0025a8313",
+      "name": "Simba",
+      "type": 2,
+      "breed": "Domestic Medium Hair",
+      "gender": 2,
+      "ageMonths": 26,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 190,
+        "fundsRaised": 0,
+        "needScore": 190
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:02.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906e8",
+      "petId": "258026ebe",
+      "name": "Alice & Alan (Kuci & Kucu)",
+      "type": 2,
+      "breed": "Turkish Van",
+      "gender": 3,
+      "ageMonths": 2,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~56 days",
+          "days": 56
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 3.23,
+        "remainingCost": 182.2274607013301,
+        "fundsRaised": 0,
+        "needScore": 182.2274607013301
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:33.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906e6",
+      "petId": "07cfb3380",
+      "name": "Mystery",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 8,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~71 days",
+          "days": 71
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 177.14705882352945,
+        "fundsRaised": 0,
+        "needScore": 177.14705882352945
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:31.000Z"
+    },
+    {
+      "id": "6b3146c91956231b88790702",
+      "petId": "23e49bd2e",
+      "name": "Happy",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~66 days",
+          "days": 66
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 163.79213483146063,
+        "fundsRaised": 0,
+        "needScore": 163.79213483146063
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:59.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906d0",
+      "petId": "14efbbb85",
+      "name": "Koko",
+      "type": 2,
+      "breed": "American Shorthair",
+      "gender": 2,
+      "ageMonths": 1,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": true,
+          "label": "100+ days",
+          "days": null
+        },
+        "longWait": true
+      },
+      "pricing": {
+        "dailyCost": 1.615,
+        "remainingCost": 161.5,
+        "fundsRaised": 0,
+        "needScore": 161.5
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:09.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906e9",
+      "petId": "0143edd0a",
+      "name": "Momo",
+      "type": 1,
+      "breed": "Poodle",
+      "gender": 2,
+      "ageMonths": 84,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~61 days",
+          "days": 61
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 152.5360576923077,
+        "fundsRaised": 0,
+        "needScore": 152.5360576923077
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:34.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906df",
+      "petId": "370fe2afb",
+      "name": "Si Kuning",
+      "type": 2,
+      "breed": "Domestic Short Hair",
+      "gender": 1,
+      "ageMonths": 24,
+      "size": 3,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~62 days",
+          "days": 62
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.375,
+        "remainingCost": 148.2,
+        "fundsRaised": 0,
+        "needScore": 148.2
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:24.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906f0",
+      "petId": "029469d58",
+      "name": "Seremban Cuties",
+      "type": 2,
+      "breed": "Domestic Short Hair",
+      "gender": 3,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~38 days",
+          "days": 38
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 3.8,
+        "remainingCost": 146.1107883817427,
+        "fundsRaised": 0,
+        "needScore": 146.1107883817427
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:41.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906ea",
+      "petId": "85f3279a4",
+      "name": "Guys",
+      "type": 2,
+      "breed": "American Shorthair / British Shorthair",
+      "gender": 1,
+      "ageMonths": 8,
+      "size": 3,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~56 days",
+          "days": 56
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.375,
+        "remainingCost": 133.9907799274486,
+        "fundsRaised": 0,
+        "needScore": 133.9907799274486
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:35.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906f3",
+      "petId": "33a8b9601",
+      "name": "Cloey",
+      "type": 1,
+      "breed": "Welsh Corgi",
+      "gender": 2,
+      "ageMonths": 24,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~53 days",
+          "days": 53
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 132.94642857142858,
+        "fundsRaised": 0,
+        "needScore": 132.94642857142858
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:44.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906e0",
+      "petId": "11a3055b7",
+      "name": "è¥è¥",
+      "type": 1,
+      "breed": "Labrador Retriever",
+      "gender": 1,
+      "ageMonths": 4,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~50 days",
+          "days": 50
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 124.8936170212766,
+        "fundsRaised": 0,
+        "needScore": 124.8936170212766
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:25.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906d7",
+      "petId": "0058586f1",
+      "name": "Chocolat",
+      "type": 1,
+      "breed": "Labrador Retriever",
+      "gender": 1,
+      "ageMonths": 19,
+      "size": 3,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~38 days",
+          "days": 38
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 3.125,
+        "remainingCost": 120.15689834024894,
+        "fundsRaised": 0,
+        "needScore": 120.15689834024894
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:16.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906e1",
+      "petId": "0008c5398",
+      "name": "Ollie",
+      "type": 2,
+      "breed": "Domestic Medium Hair",
+      "gender": 1,
+      "ageMonths": 6,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~62 days",
+          "days": 62
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 118.55999999999997,
+        "fundsRaised": 0,
+        "needScore": 118.55999999999997
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:26.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906d9",
+      "petId": "053d121b8",
+      "name": "Jenny-Baby",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 1,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~47 days",
+          "days": 47
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 118.48646723646723,
+        "fundsRaised": 0,
+        "needScore": 118.48646723646723
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:18.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906fb",
+      "petId": "0157cf3a4",
+      "name": "CoCo",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~45 days",
+          "days": 45
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 112.92042042042041,
+        "fundsRaised": 0,
+        "needScore": 112.92042042042041
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:52.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906e5",
+      "petId": "244cca93e",
+      "name": "Brownie",
+      "type": 2,
+      "breed": "Domestic Medium Hair",
+      "gender": 2,
+      "ageMonths": 4,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~56 days",
+          "days": 56
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 107.19262394195889,
+        "fundsRaised": 0,
+        "needScore": 107.19262394195889
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:30.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906e2",
+      "petId": "0073c33d0",
+      "name": "NT-Female Puppy-05",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 1,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~38 days",
+          "days": 38
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 96.12551867219915,
+        "fundsRaised": 0,
+        "needScore": 96.12551867219915
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:27.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906e4",
+      "petId": "009239f92",
+      "name": "Snowy",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~38 days",
+          "days": 38
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 96.12551867219915,
+        "fundsRaised": 0,
+        "needScore": 96.12551867219915
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:29.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906f1",
+      "petId": "0038c9343",
+      "name": "Coda",
+      "type": 1,
+      "breed": "Siberian Husky",
+      "gender": 2,
+      "ageMonths": 7,
+      "size": 3,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~31 days",
+          "days": 31
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 3.125,
+        "remainingCost": 96.06681034482759,
+        "fundsRaised": 0,
+        "needScore": 96.06681034482759
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:42.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906ff",
+      "petId": "64f563069",
+      "name": "No Name",
+      "type": 1,
+      "breed": "Poodle / Silky Terrier",
+      "gender": 2,
+      "ageMonths": 36,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~37 days",
+          "days": 37
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 93.73893805309734,
+        "fundsRaised": 0,
+        "needScore": 93.73893805309734
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:56.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906ec",
+      "petId": "05c46d875",
+      "name": "Mimi",
+      "type": 2,
+      "breed": "Domestic Medium Hair",
+      "gender": 2,
+      "ageMonths": 6,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~46 days",
+          "days": 46
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 87.59850746268656,
+        "fundsRaised": 0,
+        "needScore": 87.59850746268656
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:37.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906ee",
+      "petId": "000a290e4",
+      "name": "Cutie Pie",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~34 days",
+          "days": 34
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 85.46875000000003,
+        "fundsRaised": 0,
+        "needScore": 85.46875000000003
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:39.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906fd",
+      "petId": "01dc16c21",
+      "name": "Arlo",
+      "type": 1,
+      "breed": "Mixed Breed / Mixed Breed",
+      "gender": 1,
+      "ageMonths": 1,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~38 days",
+          "days": 38
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.125,
+        "remainingCost": 81.70669087136928,
+        "fundsRaised": 0,
+        "needScore": 81.70669087136928
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:54.000Z"
+    },
+    {
+      "id": "6b3146c91956231b88790700",
+      "petId": "2b5249852",
+      "name": "Girlie 2015",
+      "type": 1,
+      "breed": "Labrador Retriever / Mixed Breed",
+      "gender": 2,
+      "ageMonths": 3,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~31 days",
+          "days": 31
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 76.85344827586208,
+        "fundsRaised": 0,
+        "needScore": 76.85344827586208
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:57.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906d3",
+      "petId": "0038234c6",
+      "name": "Snow White",
+      "type": 1,
+      "breed": "Mixed Breed",
+      "gender": 2,
+      "ageMonths": 1,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~35 days",
+          "days": 35
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.125,
+        "remainingCost": 75.17084942084942,
+        "fundsRaised": 0,
+        "needScore": 75.17084942084942
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:12.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906e7",
+      "petId": "1ef7f27ab",
+      "name": "Benjamin",
+      "type": 2,
+      "breed": "Domestic Short Hair",
+      "gender": 1,
+      "ageMonths": 2,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~46 days",
+          "days": 46
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.615,
+        "remainingCost": 74.45873134328357,
+        "fundsRaised": 0,
+        "needScore": 74.45873134328357
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:32.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906f4",
+      "petId": "6db506983",
+      "name": "Simba Aka Bulu",
+      "type": 2,
+      "breed": "Domestic Long Hair",
+      "gender": 1,
+      "ageMonths": 5,
+      "size": 3,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~31 days",
+          "days": 31
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.375,
+        "remainingCost": 73.01077586206897,
+        "fundsRaised": 0,
+        "needScore": 73.01077586206897
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:45.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906fa",
+      "petId": "005bb92d8",
+      "name": "Male Puppy, 6 Weeks",
+      "type": 1,
+      "breed": "Mixed Breed / Mixed Breed",
+      "gender": 1,
+      "ageMonths": 1,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~28 days",
+          "days": 28
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 68.79111842105263,
+        "fundsRaised": 0,
+        "needScore": 68.79111842105263
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:51.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906f2",
+      "petId": "069fc79d6",
+      "name": "Gegirl",
+      "type": 1,
+      "breed": "Poodle",
+      "gender": 2,
+      "ageMonths": 18,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~31 days",
+          "days": 31
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.125,
+        "remainingCost": 65.32543103448276,
+        "fundsRaised": 0,
+        "needScore": 65.32543103448276
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:43.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906ed",
+      "petId": "0011d7c25",
+      "name": "Spot",
+      "type": 2,
+      "breed": "Abyssinian / Abyssinian",
+      "gender": 1,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~34 days",
+          "days": 34
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 64.95625000000003,
+        "fundsRaised": 0,
+        "needScore": 64.95625000000003
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:38.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906f6",
+      "petId": "003dd2e26",
+      "name": "Menu",
+      "type": 2,
+      "breed": "American Curl / Burmese",
+      "gender": 1,
+      "ageMonths": 7,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~32 days",
+          "days": 32
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 61.081481481481475,
+        "fundsRaised": 0,
+        "needScore": 61.081481481481475
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:47.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906ef",
+      "petId": "03cdd9324",
+      "name": "Mixed Siamese",
+      "type": 2,
+      "breed": "Siamese / Oriental Short Hair",
+      "gender": 2,
+      "ageMonths": 4,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~31 days",
+          "days": 31
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 58.40862068965517,
+        "fundsRaised": 0,
+        "needScore": 58.40862068965517
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:40.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906f5",
+      "petId": "2b4003be8",
+      "name": "KK",
+      "type": 2,
+      "breed": "Domestic Medium Hair / Domestic Short Hair",
+      "gender": 1,
+      "ageMonths": 1,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~31 days",
+          "days": 31
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 58.40862068965517,
+        "fundsRaised": 0,
+        "needScore": 58.40862068965517
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:46.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906f8",
+      "petId": "1667eb8a4",
+      "name": "Diego",
+      "type": 1,
+      "breed": "Labrador Retriever / Mixed Breed",
+      "gender": 1,
+      "ageMonths": 1,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~21 days",
+          "days": 21
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 2.5,
+        "remainingCost": 52.18241042345278,
+        "fundsRaised": 0,
+        "needScore": 52.18241042345278
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:49.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906fe",
+      "petId": "0340ac5f7",
+      "name": "Tabby Boy",
+      "type": 2,
+      "breed": "Domestic Short Hair",
+      "gender": 1,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~25 days",
+          "days": 25
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 46.611226611226606,
+        "fundsRaised": 0,
+        "needScore": 46.611226611226606
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:55.000Z"
+    },
+    {
+      "id": "6b3146c91956231b88790701",
+      "petId": "015da9e87",
+      "name": "Adik Gebuk (Betina)",
+      "type": 2,
+      "breed": "Domestic Medium Hair / Domestic Short Hair",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~23 days",
+          "days": 23
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 43.10989761092149,
+        "fundsRaised": 0,
+        "needScore": 43.10989761092149
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:58.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906f9",
+      "petId": "001b1507c",
+      "name": "Grey Baby Girl",
+      "type": 2,
+      "breed": "Domestic Short Hair / Domestic Medium Hair",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 2,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~21 days",
+          "days": 21
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.9,
+        "remainingCost": 39.65863192182411,
+        "fundsRaised": 0,
+        "needScore": 39.65863192182411
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:50.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906fc",
+      "petId": "0162634c2",
+      "name": "Messy",
+      "type": 2,
+      "breed": "Siamese / Domestic Long Hair",
+      "gender": 2,
+      "ageMonths": 2,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~23 days",
+          "days": 23
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.615,
+        "remainingCost": 36.643412969283276,
+        "fundsRaised": 0,
+        "needScore": 36.643412969283276
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:53.000Z"
+    },
+    {
+      "id": "6b3146c91956231b887906f7",
+      "petId": "05aaee8ce",
+      "name": "Miro",
+      "type": 2,
+      "breed": "Persian / Oriental Long Hair",
+      "gender": 2,
+      "ageMonths": 3,
+      "size": 1,
+      "photoUrl": null,
+      "prediction": {
+        "display": {
+          "longWait": false,
+          "label": "~21 days",
+          "days": 21
+        },
+        "longWait": false
+      },
+      "pricing": {
+        "dailyCost": 1.615,
+        "remainingCost": 33.7098371335505,
+        "fundsRaised": 0,
+        "needScore": 33.7098371335505
+      },
+      "rescuerId": "6b3146c9055b2c0aaf55413b",
+      "createdAt": "2026-01-01T00:00:48.000Z"
+    }
+  ]
+}

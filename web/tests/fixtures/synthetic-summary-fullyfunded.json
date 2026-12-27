@@ -1,0 +1,27 @@
+{
+  "id": "6b3146c91956231b887906eb",
+  "petId": "05d8b5a9d",
+  "name": "No Name Yet",
+  "type": 1,
+  "breed": "Mixed Breed",
+  "gender": 2,
+  "ageMonths": 3,
+  "size": 2,
+  "photoUrl": null,
+  "prediction": {
+    "display": {
+      "longWait": false,
+      "label": "~50 days",
+      "days": 50
+    },
+    "longWait": false
+  },
+  "pricing": {
+    "dailyCost": 5,
+    "remainingCost": 249.7872340425532,
+    "fundsRaised": 249.7872340425532,
+    "needScore": 0
+  },
+  "rescuerId": "6b3146c9055b2c0aaf55413b",
+  "createdAt": "2026-01-01T00:00:36.000Z"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "6b3146c91956231b887906f9",
+  "rescuerId": "6b3146c9055b2c0aaf55413b",
+  "petId": "001b1507c",
+  "name": "Grey Baby Girl",
+  "type": 2,
+  "breed": "Domestic Short Hair / Domestic Medium Hair",
+  "gender": 2,
+  "color": "Cream / Gray",
+  "ageMonths": 2,
+  "size": 2,
+  "furLength": 1,
+  "fee": 50,
+  "vaccinated": 2,
+  "dewormed": 2,
+  "sterilized": 2,
+  "health": 1,
+  "quantity": 1,
+  "state": 41326,
+  "photoUrl": null,
+  "description": "A cute domestic short hair kitten looking for new home. She is Grey Baby Girl, about 2.5 months old now. She has thick & soft fur in grey & cream colour. She has beautiful dark grey eyes & a cute, fluffy tail. She is feeding on kibbles already, but sometimes we gave her wet food (canned fish) as treat. She is healthy, very active & playful. She loves to chase tiny insects in the house. She is under toilet (potty) training now & is ready to go at anytime. *RM 50 adoption fee would be paid to Cat Charity Club (CCC) for rescuing stray cats. *Another RM neutering / spaying deposit would be fully refundable once the surgery is done. Anyone interested, please call .",
+  "listed": true,
+  "adoptedAt": null,
+  "seed": true,
+  "seedOrder": 50,
+  "createdAt": "2026-01-01T00:00:50.000Z",
+  "updatedAt": "2026-12-27T17:11:37.957Z",
+  "prediction": {
+    "features": {
+      "Type": 2,
+      "Breed1": 266,
+      "Breed2": 265,
+      "Gender": 2,
+      "Color1": 5,
+      "Color2": 6,
+      "Color3": 0,
+      "MaturitySize": 2,
+      "FurLength": 1,
+      "Vaccinated": 2,
+      "Dewormed": 2,
+      "Sterilized": 2,
+      "Health": 1,
+      "State": 41326,
+      "Age": 2,
+      "Quantity": 1,
+      "Fee": 50,
+      "VideoAmt": 0,
+      "PhotoAmt": 6,
+      "has_name": 1,
+      "is_mixed_breed": 1,
+      "color_count": 2,
+      "breed1_freq": 0.2423797772293737,
+      "desc_unique_ratio": 0.7899159663865546,
+      "desc_has_contact": 1
+    },
+    "derived": {
+      "hasName": 1,
+      "isMixedBreed": 1,
+      "colorCount": 2,
+      "breed1Freq": 0.2423797772293737,
+      "descUniqueRatio": 0.7899159663865546,
+      "descHasContact": 1
+    },
+    "calDays": 20.872964169381113,
+    "calPlong": 0.034722222222222224,
+    "display": {
+      "longWait": false,
+      "label": "~21 days",
+      "days": 21
+    },
+    "reasons": {
+      "up": [
+        {
+          "feature": "Fee",
+          "contributionDays": 0.7,
+          "text": "An adoption fee of RM 50 is attached — fee listings tended to wait longer than free ones."
+        }
+      ],
+      "favor": [
+        {
+          "feature": "Age",
+          "contributionDays": -14.3,
+          "text": "Youth helps: at 2 months old, Grey Baby Girl is in the age range that usually finds a home fastest."
+        },
+        {
+          "feature": "Breed2",
+          "contributionDays": -8,
+          "text": "Domestic Medium Hair listings tended to be adopted faster than average in the training data."
+        }
+      ],
+      "softened": true
+    },
+    "modelVersion": "stayfund-v2-frozen",
+    "predictedAt": "2026-12-27T17:11:37.461Z"
+  },
+  "pricing": {
+    "dailyCost": 1.9,
+    "remainingCost": 39.65863192182411,
+    "fundsRaised": 0,
+    "needScore": 39.65863192182411,
+    "longWait": false,
+    "costBasisDays": 20.872964169381113,
+    "pricedAt": "2026-12-27T17:11:37.461Z"
+  }
+}

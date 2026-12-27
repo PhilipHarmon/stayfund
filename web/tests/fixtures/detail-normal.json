@@ -1,0 +1,115 @@
+{
+  "id": "6b3146c91956231b887906eb",
+  "rescuerId": "6b3146c9055b2c0aaf55413b",
+  "petId": "05d8b5a9d",
+  "name": "No Name Yet",
+  "type": 1,
+  "breed": "Mixed Breed",
+  "gender": 2,
+  "color": "Black / Brown / White",
+  "ageMonths": 3,
+  "size": 2,
+  "furLength": 1,
+  "fee": 0,
+  "vaccinated": 2,
+  "dewormed": 2,
+  "sterilized": 2,
+  "health": 1,
+  "quantity": 2,
+  "state": 41324,
+  "photoUrl": null,
+  "description": "3 month old stray that been rescued need lovely master",
+  "listed": true,
+  "adoptedAt": null,
+  "seed": true,
+  "seedOrder": 36,
+  "createdAt": "2026-01-01T00:00:36.000Z",
+  "updatedAt": "2026-12-27T17:11:37.955Z",
+  "prediction": {
+    "features": {
+      "Type": 1,
+      "Breed1": 307,
+      "Breed2": 0,
+      "Gender": 2,
+      "Color1": 1,
+      "Color2": 2,
+      "Color3": 7,
+      "MaturitySize": 2,
+      "FurLength": 1,
+      "Vaccinated": 2,
+      "Dewormed": 2,
+      "Sterilized": 2,
+      "Health": 1,
+      "State": 41324,
+      "Age": 3,
+      "Quantity": 2,
+      "Fee": 0,
+      "VideoAmt": 0,
+      "PhotoAmt": 3,
+      "has_name": 1,
+      "is_mixed_breed": 0,
+      "color_count": 3,
+      "breed1_freq": 0.39531781498032414,
+      "desc_unique_ratio": 1,
+      "desc_has_contact": 0
+    },
+    "derived": {
+      "hasName": 1,
+      "isMixedBreed": 0,
+      "colorCount": 3,
+      "breed1Freq": 0.39531781498032414,
+      "descUniqueRatio": 1,
+      "descHasContact": 0
+    },
+    "calDays": 49.95744680851064,
+    "calPlong": 0.27960526315789475,
+    "display": {
+      "longWait": false,
+      "label": "~50 days",
+      "days": 50
+    },
+    "reasons": {
+      "up": [
+        {
+          "feature": "Breed1",
+          "contributionDays": 10.8,
+          "text": "Mixed Breed listings tended to wait longer than average in the training data."
+        },
+        {
+          "feature": "Gender",
+          "contributionDays": 3.8,
+          "text": "Their Gender (2) is a profile the model associates with longer waits."
+        },
+        {
+          "feature": "desc_unique_ratio",
+          "contributionDays": 2.5,
+          "text": "Their desc unique ratio (1.0) is a profile the model associates with longer waits."
+        }
+      ],
+      "favor": [
+        {
+          "feature": "Age",
+          "contributionDays": -6.5,
+          "text": "Youth helps: at 3 months old, No Name Yet is in the age range that usually finds a home fastest."
+        },
+        {
+          "feature": "Sterilized",
+          "contributionDays": -6.2,
+          "text": "Their Sterilized (2) is a profile the model associates with shorter waits."
+        }
+      ],
+      "softened": false
+    },
+    "modelVersion": "stayfund-v2-frozen",
+    "predictedAt": "2026-12-27T17:11:37.461Z"
+  },
+  "pricing": {
+    "dailyCost": 5,
+    "remainingCost": 249.7872340425532,
+    "fundsRaised": 0,
+    "needScore": 249.7872340425532,
+    "longWait": false,
+    "costBasisDays": 49.95744680851064,
+    "pricedAt": "2026-12-27T17:11:37.461Z"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "6b3146c91956231b887906c8",
+  "rescuerId": "6b3146c9055b2c0aaf55413b",
+  "petId": "08fb442fa",
+  "name": "Kittens (different Ages & Colours)",
+  "type": 2,
+  "breed": "Domestic Short Hair",
+  "gender": 2,
+  "color": "Brown / Golden / White",
+  "ageMonths": 3,
+  "size": 2,
+  "furLength": 1,
+  "fee": 0,
+  "vaccinated": 2,
+  "dewormed": 1,
+  "sterilized": 2,
+  "health": 1,
+  "quantity": 7,
+  "state": 41325,
+  "photoUrl": null,
+  "description": "Please read full description before contacting me: 4 x 3 month old kittens: - 3 white kittens - 1 calico kitten 3 x five month old kittens: - 3 calico kittens Kittens can be adopted separately. I have been fostering these kittens for just over a week and half now. They have been dewormed, but are not yet vaccinated, as I need to wait about 2 weeks to see whether they are healthy to be vaccinated. They were originally stray cats at someone's house, and the area was not suitable for the cats, so I took in the mother and her kittens so that I can provide a foster home until they are adopted. Both lots of kittens come from the same mother. The 5 month old kittens will get spayed very soon. Please contact me for further information. You can Whatsapp me:",
+  "listed": true,
+  "adoptedAt": null,
+  "seed": true,
+  "seedOrder": 1,
+  "createdAt": "2026-01-01T00:00:01.000Z",
+  "updatedAt": "2026-12-27T17:11:37.950Z",
+  "prediction": {
+    "features": {
+      "Type": 2,
+      "Breed1": 266,
+      "Breed2": 0,
+      "Gender": 2,
+      "Color1": 2,
+      "Color2": 3,
+      "Color3": 7,
+      "MaturitySize": 2,
+      "FurLength": 1,
+      "Vaccinated": 2,
+      "Dewormed": 1,
+      "Sterilized": 2,
+      "Health": 1,
+      "State": 41325,
+      "Age": 3,
+      "Quantity": 7,
+      "Fee": 0,
+      "VideoAmt": 0,
+      "PhotoAmt": 18,
+      "has_name": 1,
+      "is_mixed_breed": 0,
+      "color_count": 3,
+      "breed1_freq": 0.2423797772293737,
+      "desc_unique_ratio": 0.6453900709219859,
+      "desc_has_contact": 1
+    },
+    "derived": {
+      "hasName": 1,
+      "isMixedBreed": 0,
+      "colorCount": 3,
+      "breed1Freq": 0.2423797772293737,
+      "descUniqueRatio": 0.6453900709219859,
+      "descHasContact": 1
+    },
+    "calDays": null,
+    "calPlong": 0.6232876712328768,
+    "display": {
+      "longWait": true,
+      "label": "100+ days",
+      "days": null
+    },
+    "reasons": {
+      "up": [
+        {
+          "feature": "State",
+          "contributionDays": 16.4,
+          "text": "Their State (41325) is a profile the model associates with longer waits."
+        },
+        {
+          "feature": "Quantity",
+          "contributionDays": 15.9,
+          "text": "One of 7 animals listed together — group listings tended to take longer to place."
+        },
+        {
+          "feature": "PhotoAmt",
+          "contributionDays": 4.9,
+          "text": "Only 18 photo(s) on the listing — listings with more photos tended to be adopted sooner."
+        }
+      ],
+      "favor": [
+        {
+          "feature": "Age",
+          "contributionDays": -4.5,
+          "text": "Youth helps: at 3 months old, Kittens (different Ages & Colours) is in the age range that usually finds a home fastest."
+        },
+        {
+          "feature": "Sterilized",
+          "contributionDays": -4.1,
+          "text": "Their Sterilized (2) is a profile the model associates with shorter waits."
+        }
+      ],
+      "softened": false
+    },
+    "modelVersion": "stayfund-v2-frozen",
+    "predictedAt": "2026-12-27T17:11:37.461Z"
+  },
+  "pricing": {
+    "dailyCost": 13.299999999999999,
+    "remainingCost": 1330,
+    "fundsRaised": 0,
+    "needScore": 1330,
+    "longWait": true,
+    "costBasisDays": null,
+    "pricedAt": "2026-12-27T17:11:37.461Z"
+  }
+}
