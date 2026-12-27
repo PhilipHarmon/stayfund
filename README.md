@@ -7,13 +7,13 @@ It is an entry in **AI Fur Good**, the PetFinder.my × Kaggle hackathon (submiss
 ## Status
 
 - **Model: frozen (v2).** LightGBM regressor + classifier, 25 features, isotonic calibration; held-out MAE 29.2 days vs. a 32.7-day baseline, and 58.8% precision in the highest-risk quintile. Pricing uses calibrated outputs only. Artifacts live in `models/`; the freeze record is `models/frozen_config.json`.
-- **App: in build.** Phase 0 (prediction service + golden fixtures) complete and accepted 2026-12-25. Phase 1 (API, data model, seed) is next — see `docs/phase-1-build-sheet.md`. The full product spec is `docs/app-spec-v1.md`.
+- **App: in build.** Phase 0 (prediction service + golden fixtures) complete and accepted 2026-12-25. Phase 1 complete — API, data model, and seed in place; sponsorships arrive in Phase 4. See `docs/phase-1-build-sheet.md`. The full product spec is `docs/app-spec-v1.md`.
 
 ## Layout
 
 - `predict/` — Python/FastAPI prediction service (loads the frozen model, serves calibrated predictions)
 - `scripts/make_fixtures.py` — independent training-side generator for categories, labels and seven golden cases
-- `api/` — Node/Express API (animals, sponsorships, roll-over engine) — later phase
+- `api/` — Node/Express API (demo sessions, ranked animals, seed loader); sponsorships and the roll-over engine come in later phases
 - `web/` — the public demo front end — later phase
 - `models/` — the frozen model artifacts (the single source of truth for predictions)
 - `docs/` — the approved app spec and the build sheets
