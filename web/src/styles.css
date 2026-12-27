@@ -1,0 +1,74 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #f8f7f1;
+  color: #173b35;
+  font: 1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  --line: #d9e2db;
+  --green: #126550;
+}
+header, main, footer { width: min(1216px, 92%); margin: auto }
+header { padding: 18px 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.05em }
+a { color: inherit; text-underline-offset: .25em }
+header a, article a { text-decoration: none }
+header span { color: #c65035 }
+aside { background: #e1eee5; border-radius: 12px; padding: 14px 18px; font-size: .92rem }
+h1, h2, h3, p, dl { margin: 0 }
+h1, h2 { font-family: Georgia, serif; line-height: 1.13; letter-spacing: -.025em }
+h1 { font-size: clamp(2.1rem, 4vw, 3.4rem); margin: 32px 0 22px }
+h2 { font-size: 1.7rem }
+h3 { font-size: .94rem; font-weight: 600 }
+nav, .profile { display: flex; align-items: center; gap: 10px }
+nav { flex-wrap: wrap; margin-bottom: 22px }
+nav strong { margin-left: auto; font-size: .92rem }
+button { font: inherit; font-weight: 600; color: inherit; background: white; border: 1px solid #adbfb5; border-radius: 30px; padding: 9px 19px; cursor: pointer }
+button[aria-pressed=true] { background: var(--green); color: white; border-color: var(--green) }
+button:enabled:hover, article:hover { border-color: var(--green) }
+:focus-visible { outline: 3px solid #b54d25; outline-offset: 3px }
+button:disabled { width: 100%; color: #626c68; background: #eff1ed; border: none; border-radius: 10px; cursor: not-allowed; font-size: .92rem }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,345px),1fr)); gap: 20px }
+article, section { background: white; border: 1px solid var(--line); border-radius: 20px; padding: clamp(17px,2vw,26px); box-shadow: 0 3px 9px #15383306 }
+article, article a { display: flex; flex-direction: column }
+article { font-size: .9rem }
+article a { flex: 1; gap: 18px; padding-bottom: 16px }
+.profile { gap: 14px; color: #49635b }
+.profile h2 { color: #173b35; font-size: 1.4rem; margin-bottom: 5px }
+.profile b { display: grid; place-items: center; flex: none; width: 62px; height: 66px; border-radius: 50% 50% 14px 14px; background: #ffdfc4; color: #883921; font: bold 1.5rem Georgia }
+article:nth-child(3n+2) b { background: #cfe8dc; color: #1a5847 }
+article:nth-child(3n) b { background: #ece4fa; color: #604680 }
+.wait { background: #f8f7f1; border-radius: 12px; padding: 14px; margin-top: auto }
+.wait p { color: #505e55; margin-top: 5px }
+.wait strong, .estimate strong { font-size: 1.4rem; margin-right: 6px }
+small { display: inline-block; font: 600 .82rem/1.4 system-ui; background: #daf0e5; color: #18553d; border-radius: 10px; padding: 4px 9px; align-self: start }
+.wait small { background: #ffe2cf; color: #883921 }
+dl div { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; padding: 4px 0 }
+dd { margin: 0; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums }
+article dd { white-space: nowrap }
+article dl div:last-child { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: bold; color: var(--green); font-size: 1.05rem }
+article dl div:last-child dd { font-size: 1.6rem }
+article:has(a > small) dl div:last-child dd { font: inherit }
+main > p, footer { color: #52675f; font-size: .9rem; margin-block: 24px }
+footer { padding: 22px 0; border-top: 1px solid var(--line) }
+footer p + p { margin-top: 8px }
+.detail { max-width: 820px; margin: 0 auto; display: grid; gap: 18px; grid-template-columns: minmax(0,1fr) }
+.detail h1 { margin-top: 0 }
+.identity dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); column-gap: 36px }
+.identity dl div { padding: 9px 0; border-bottom: 1px solid var(--line) }
+.description, .reasons li { white-space: pre-wrap }
+section p, section h3, section small { margin-top: 14px }
+.estimate { background: #e6f2e9 }
+.estimate strong { display: block; margin-top: 6px; color: var(--green); font-size: 1.8rem }
+ul { padding-left: 20px }
+li + li { margin-top: 10px }
+[role=progressbar] { margin-top: 14px; border-radius: 8px; background: #e1e8e4 }
+[role=progressbar] div { height: 12px; background: var(--green); border-radius: inherit }
+.panel ul { list-style: none; padding: 0 }
+.panel li { border-bottom: 1px solid var(--line); padding: 5px 0 10px }
+.panel small { margin: 0 0 0 6px }
+@media (max-width: 560px) {
+  nav { gap: 6px }
+  nav button { padding: 10px 12px; font-size: .9rem }
+  nav strong { width: 100%; margin-top: 8px }
+  .profile b { width: 50px; height: 56px; font-size: 1.2rem }
+}

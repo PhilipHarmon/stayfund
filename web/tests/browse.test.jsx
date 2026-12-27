@@ -88,3 +88,28 @@ test('T-W6 funded',async()=>{
  await browse([funded]);s.getByText('Fully sponsored')
  expect(s.getByText('Still needed').nextElementSibling.textContent).toBe('$0.00')
 })
+
+test('T-W14 loading while fetch is pending', () => {
+  vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
+  render(<MemoryRouter><App /></MemoryRouter>)
+  expect(s.getByRole('status')).toHaveTextContent('Loading…')
+})
+
+test('T-W14 network failure and successful retry', async () => {
+  const mock = vi.fn().mockRejectedValueOnce(new Error('offline'))
+    .mockResolvedValueOnce(reply({ animals }))
+  vi.stubGlobal('fetch', mock)
+  render(<MemoryRouter><App /></MemoryRouter>)
+  expect(await s.findByRole('alert')).toHaveTextContent("We couldn't load this page.")
+  fireEvent.click(s.getByRole('button', { name: 'Retry' }))
+  await s.findByText('60 animals')
+  expect(mock).toHaveBeenCalledTimes(2)
+  expect(mock).toHaveBeenLastCalledWith('/api/animals')
+  order(animals)
+})
+
+test('T-W14 empty database', async () => {
+  await browse([])
+  expect(s.getByText('No animals are listed yet.')).toBeVisible()
+  expect(cards()).toHaveLength(0)
+})
